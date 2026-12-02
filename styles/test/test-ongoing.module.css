@@ -1,0 +1,252 @@
+.test_wrapper {
+    width: 100vw;
+    min-height: 100vh;
+    position: relative;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    user-select: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 網格背景 */
+.gridBackground {
+    position: fixed;
+    inset: 0;
+    z-index: -100;
+    background-image: 
+      linear-gradient(to right, #e0e0e0 1px, transparent 1px),
+      linear-gradient(to bottom, #e0e0e0 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+}
+
+/* Nav Start */
+.nav_container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    z-index: 100;
+    background-color: #ffffff;
+}
+
+.nav_up {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.nav_up_logo_container {
+    width: 180px;
+}
+
+.nav_up_logo_clicker {
+    width: 100%;
+    height: 100%;
+    display: block;
+    line-height: 0;
+}
+
+.nav_up_logo {
+    width: 100%;
+    height: 100%;
+    filter: invert(1);
+}
+
+.nav_down {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.nav_down_title_container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.nav_down_title {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    user-select: none;
+}
+
+/* 測驗內容 */
+.test_container {
+    width: 70vw;
+    height: fit-content;
+    margin: 180px auto 2rem;
+    padding: 2rem;
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: 1.5px solid rgb(188, 59, 96);
+    display: flex;
+    flex-direction: column;
+}
+
+.question_number {
+    font-size: 1.2rem;
+    color: rgb(188, 59, 96);
+    margin-bottom: 1rem;
+    font-weight: 500;
+    flex-shrink: 0;
+}
+
+.question_text {
+    font-size: 1.4rem;
+    color: #333;
+    margin-bottom: 40px;
+    line-height: 1.6;
+    flex-shrink: 0;
+}
+
+.answers_container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    flex: 1;
+    height: fit-content;
+    padding-bottom: 1.5rem;
+    overflow-y: hidden;
+}
+
+.answer_button {
+    width: 100%;
+    padding: 1.2rem;
+    background-color: #ffffff;
+    border: 2px solid rgb(188, 59, 96);
+    border-radius: 15px;
+    font-size: 1.1rem;
+    color: rgb(188, 59, 96);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+    box-shadow: inset 0 2px 4px rgba(188, 59, 96, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.answer_text {
+    flex: 1;
+    margin-right: 1rem;
+}
+
+.answer_arrow {
+    width: 24px;
+    height: 24px;
+    opacity: 0.6;
+    transition: all 0.3s ease;
+}
+
+/* 只在有滑鼠的裝置上顯示 hover 效果 */
+@media (hover: hover) {
+    .answer_button:hover .answer_arrow {
+        opacity: 1;
+        transform: translateX(4px);
+    }
+
+    .answer_button:hover {
+        background-color: rgb(255, 240, 245);
+        box-shadow: inset 0 2px 4px rgba(188, 59, 96, 0.2);
+    }
+}
+
+.answer_button:active {
+    background-color: #ffffff;
+    box-shadow: inset 0 2px 4px rgba(188, 59, 96, 0.3);
+}
+
+.loading {
+    font-size: 1.2rem;
+    color: rgb(188, 59, 96);
+    text-align: center;
+    padding: 2rem;
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgb(188, 59, 96);
+    margin: 2rem;
+}
+
+.error {
+    font-size: 1.2rem;
+    color: #ff4444;
+    text-align: center;
+    padding: 2rem;
+    background-color: #ffffff;
+    border-radius: 15px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border: 1px solid #ff4444;
+    margin: 2rem;
+}
+
+/* 進度條 */
+.progress_bar {
+    position: fixed;
+    top: 140px;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background-color: #f0f0f0;
+    z-index: 10;
+}
+
+.progress_fill {
+    height: 100%;
+    background-color: rgb(188, 59, 96);
+    transition: width 0.3s ease;
+}
+
+@media (max-width: 1100px) {
+    .nav_container {
+        height: 100px;
+        gap: 10px;
+    }
+
+    .nav_up_logo_container {
+        width: 140px;
+    }
+
+    .nav_down_title {
+        font-size: 10px;
+    }
+
+    .test_container {
+        margin: 140px auto 2rem;
+    }
+
+    .question_number {
+        font-size: 1.1rem;
+    }
+
+    .question_text {
+        font-size: 1.2rem;
+    }
+
+    .answer_button {
+        padding: 1rem;
+        font-size: 1rem;
+    }
+
+    .progress_bar {
+        top: 100px;
+    }
+}

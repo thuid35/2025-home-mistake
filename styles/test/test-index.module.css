@@ -1,0 +1,193 @@
+.test_wrapper {
+    width: 100vw;
+    height: 100vh;
+    position: absolute;
+    top: 0;
+    left: 0;
+    margin: 0;
+    padding: 0;
+    overflow-y: hidden;
+    user-select: none;
+}
+/* 網格背景 */
+.gridBackground {
+    position: fixed;
+    inset: 0;
+    z-index: -100;
+    background-image: 
+      linear-gradient(to right, #e0e0e0 1px, transparent 1px),
+      linear-gradient(to bottom, #e0e0e0 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+}
+
+/* Nav Start */
+.nav_container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    z-index: 10;
+}
+.nav_up {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+.nav_up_logo_container {
+    width: 180px;
+}
+.nav_up_logo_clicker {
+    width: 100%;
+    height: 100%;
+    display: block;
+    line-height: 0;
+}
+.nav_up_logo {
+    width: 100%;
+    height: 100%;
+    filter: invert(1);
+}
+.nav_down {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+.nav_down_title_container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.nav_down_title {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    user-select: none;
+}
+/* Nav End */
+
+/* 測驗開始內容  Start */
+.test_content_container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    overflow-y: hidden;
+}
+.test_content_title_container {
+    width: 100%;
+    height: fit-content;
+    margin-top: 200px;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+.test_content_title {
+    font-size: 32px;
+    display: flex;
+    font-weight: 600;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+.test_content_title_image {
+    width: 600px;
+    height: auto;
+}
+
+
+.test_content_input {
+    min-height: 50px;
+    height: auto;
+    border-radius: 40px;
+    border: 2px solid rgb(188, 59, 96);
+    padding-left: 25px;
+    font-size: 16px;
+    width: 300px;
+    margin-bottom: 40px;
+    margin-top: 40px;
+    outline: none;
+}
+
+
+.test_content_notice_container {
+    margin-top: 40px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.test_content_notice_title {
+    font-size: 12px;
+    color: rgb(221, 144, 166);
+}
+
+
+
+@media (max-width: 1100px) {
+    .test_wrapper {
+        overflow: hidden;
+    }
+    /* Nav Start */
+    .nav_container {
+        height: 100px;
+        gap: 10px;
+    }
+    .nav_up_logo_container {
+        width: 140px;
+    }
+    .nav_down_title {
+        font-size: 10px;
+    }
+    /* Nav End */
+
+    /* 測驗開始內容  Start */
+    .test_content_container {
+        position: fixed;
+    }
+    .test_content_title_container {
+        width: 100%;
+        margin-top: 160px;
+        display: flex;
+        align-items: center;
+        flex-direction: column;
+    }
+    .test_content_title {
+        font-size: 32px;
+        display: flex;
+        font-weight: 600;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+    .test_content_title_image {
+        width: 320px;
+    }
+
+
+    .test_content_input {
+        margin-bottom: 40px;
+        margin-top: 40px;
+        width: 70vw;
+    }
+
+    .test_content_notice_container {
+        margin-top: 35px;
+    }
+
+    .test_content_notice_title {
+        font-size: 12px;
+    }
+}

@@ -1,0 +1,527 @@
+.test_wrapper {
+    width: 100vw;
+    min-height: 100vh;
+    position: relative;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    user-select: none;
+    background-color: #ffffff;
+}
+
+/* 網格背景 */
+.gridBackground {
+    position: fixed;
+    inset: 0;
+    z-index: -100;
+    background-image: 
+      linear-gradient(to right, #e0e0e0 1px, transparent 1px),
+      linear-gradient(to bottom, #e0e0e0 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+}
+
+/* Nav Start */
+.nav_container {
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+    align-items: center;
+    width: 100%;
+    z-index: 10;
+    margin-bottom: 2rem;
+}
+
+.nav_up {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.nav_up_logo_container {
+    width: 180px;
+}
+
+.nav_up_logo_clicker {
+    width: 100%;
+    height: 100%;
+    display: block;
+    line-height: 0;
+}
+
+.nav_up_logo {
+    width: 100%;
+    height: 100%;
+    filter: invert(1);
+}
+
+.nav_down {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+}
+
+.nav_down_title_container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.nav_down_title {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    user-select: none;
+}
+
+/* 結果內容 */
+.result_container {
+    max-width: 800px;
+    margin: 0 auto 2rem;
+    padding: 2rem;
+    background-color: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: 1.5px solid rgb(188, 59, 96);
+}
+
+.result_title {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.result_name {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    text-align: center;
+    color: #333;
+    font-weight: 500;
+}
+
+/* 結果類型基礎樣式 */
+.result_type {
+    font-size: 1.4rem;
+    margin: 2rem 0;
+    padding: 1rem;
+    text-align: center;
+    border-radius: 15px;
+    font-weight: 400;
+    transition: all 0.3s ease;
+}
+
+/* 空氣型樣式 */
+.result_type[data-type="air"] {
+    background-color: rgb(240, 248, 255);
+    color: rgb(81, 148, 219);
+    border: 1px solid rgb(105, 157, 212);
+}
+
+/* 居住型樣式 */
+.result_type[data-type="house"] {
+    background-color: rgb(240, 255, 240);
+    color: rgb(82, 180, 111);
+    border: 1px solid rgb(82, 180, 111);
+}
+
+/* 收納型樣式 */
+.result_type[data-type="storage"] {
+    background-color: rgb(255, 249, 240);
+    color: rgb(219, 175, 89);
+    border: 1px solid rgb(219, 175, 89);
+}
+
+/* 料理型樣式 */
+.result_type[data-type="cook"] {
+    background-color: rgb(255, 245, 237);
+    color: rgb(227, 117, 58);
+    border: 1px solid rgb(227, 117, 58);
+}
+
+.result_type_name {
+    font-size: 1.9rem;
+    font-weight: 900;
+    margin-top: 10px;
+}
+
+.result_scores {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background-color: #f8f8f8;
+    border-radius: 15px;
+}
+
+.result_scores_title {
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    color: #333;
+}
+
+.score_list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.score_item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.8rem 1rem;
+    margin: 0.5rem 0;
+    background-color: white;
+    border-radius: 10px;
+    border: 1px solid #eee;
+}
+
+.score_item_type {
+    font-weight: 500;
+    color: #333;
+}
+
+.score_item_value {
+    font-weight: 600;
+    color: rgb(188, 59, 96);
+}
+
+.restart_button {
+    display: block;
+    width: 200px;
+    margin: 2rem auto;
+    padding: 1rem 2rem;
+    background-color: rgb(188, 59, 96);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.restart_button:hover {
+    background-color: rgb(168, 39, 76);
+    transform: translateY(-2px);
+}
+
+/* 推薦作品區域樣式 */
+.recommended_works {
+    margin: 3rem 0;
+    padding: 2rem;
+    background-color: #f8f8f8;
+    border-radius: 20px;
+}
+
+.recommended_title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.works_grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 1rem;
+    width: 100%;
+}
+
+.work_item {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.work_item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.work_image_container {
+    position: relative;
+    width: 100%;
+    padding-top: 100%; /* 1:1 寬高比 */
+    overflow: hidden;
+    border-radius: 15px 15px 0 0;
+}
+
+.work_image_container > div {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.work_image_container img {
+    object-fit: cover !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.work_info {
+    padding: 1rem;
+    text-align: center;
+}
+
+.work_name {
+    font-size: 1rem;
+    color: #333;
+    margin: 0;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 類型描述樣式 */
+.type_description {
+    margin: 2rem 0;
+    padding: 2rem;
+    border-radius: 15px;
+    transition: all 0.3s ease;
+}
+
+/* 空氣型描述樣式 */
+.type_description[data-type="air"] {
+    background-color: rgb(240, 248, 255);
+    border: 1px solid rgb(105, 157, 212);
+}
+
+/* 居住型描述樣式 */
+.type_description[data-type="house"] {
+    background-color: rgb(240, 255, 240);
+    border: 1px solid rgb(82, 180, 111);
+}
+
+/* 收納型描述樣式 */
+.type_description[data-type="storage"] {
+    background-color: rgb(255, 249, 240);
+    border: 1px solid rgb(219, 175, 89);
+}
+
+/* 料理型描述樣式 */
+.type_description[data-type="cook"] {
+    background-color: rgb(255, 245, 237);
+    border: 1px solid rgb(227, 117, 58);
+}
+
+.description_content {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    color: #333;
+    text-align: justify;
+    white-space: pre-line;
+}
+
+/* 響應式設計 */
+@media (max-width: 1100px) {
+    .nav_container {
+        height: 100px;
+        gap: 10px;
+    }
+
+    .nav_up_logo_container {
+        width: 140px;
+    }
+
+    .nav_down_title {
+        font-size: 10px;
+    }
+
+    .result_container {
+        margin: 0 1rem 2rem;
+        padding: 1.5rem;
+    }
+
+    .result_title {
+        font-size: 1.6rem;
+    }
+
+    .result_type {
+        font-size: 1.2rem;
+        margin: 1.5rem 0;
+    }
+
+    .result_scores {
+        margin: 1.5rem 0;
+        padding: 1rem;
+    }
+
+    .recommended_works {
+        margin: 2rem 0;
+        padding: 1.5rem;
+    }
+
+    .recommended_title {
+        font-size: 1.3rem;
+        margin-bottom: 1.2rem;
+    }
+
+    .works_grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+    }
+
+    .type_description {
+        margin: 1.5rem 0;
+        padding: 1.5rem;
+    }
+
+    .description_content {
+        font-size: 1rem;
+        line-height: 1.6;
+    }
+}
+
+@media (max-width: 768px) {
+    .works_grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .work_item {
+        max-width: 400px;
+        margin: 0 auto;
+    }
+}
+
+/* 圖片載入狀態 */
+.image_placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #f3f4f6;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.shimmer {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmer 1.5s infinite;
+  transform: translateX(-100%);
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.work_image {
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
+}
+
+.image_loaded {
+  opacity: 1;
+}
+
+.image_error {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(255, 0, 0, 0.1);
+  color: #ff0000;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-size: 0.875rem;
+  z-index: 2;
+}
+
+/* 載入狀態樣式 */
+.loading_container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  min-height: 200px;
+}
+
+.loading_spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid rgb(188, 59, 96);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 1rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading_container p {
+  color: #666;
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* 結果圖片容器樣式 */
+.result_image_container {
+  width: 100%;
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.result_image_container img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  max-width: 100%;
+  display: block;
+  margin: 0;
+  padding: 0;
+}
+
+/* 儲存提示文字樣式 */
+.save_hint {
+  display: none;
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+/* 在手機上顯示提示文字 */
+@media (max-width: 768px) {
+  .save_hint {
+    display: block;
+  }
+}

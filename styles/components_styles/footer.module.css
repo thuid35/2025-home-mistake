@@ -1,0 +1,201 @@
+.footer_container {
+    height: fit-content;
+    background-color: var(--black);
+    padding-left: 80px;
+    padding-right: 80px;
+    position: relative;
+    z-index: 10;
+    font-family: "Noto Sans TC", sans-serif;
+}
+.footer {
+    display: block;
+}
+.footer_banner {
+    height: 70px;
+    width: 100%;
+    padding-top: 20px;
+    padding-bottom: 20px;
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--grey);
+}
+.footer_banner_left {
+    display: flex;
+    align-items: center;
+}
+.footer_banner_right {
+    display: flex;
+    align-items: center;
+}
+.footer_banner_left_logo_container {
+    margin-left: 30px;
+    line-height: 0;
+}
+.footer_banner_left_logo {
+    height: 40px;
+    width: auto;
+}
+.footer_banner_left_logo_clicker {
+    display: inline-block;
+    height: fit-content;
+    width: fit-content;
+    line-height: 0;
+    display: flex;
+    align-items: center;
+    z-index: 99;
+}
+.btt_btn_container {
+    margin-right: 30px;
+}
+.btt_btn {
+    font-size: 25px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    color: var(--white);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    transition: all .2s;
+    font-family: "Noto Sans TC", sans-serif;
+}
+.btt_btn:hover .btt_btn_arrow {
+    transform: translateY(-5px);
+}
+.btt_btn:hover {
+    color: var(--semi-grey);
+}
+.btt_btn_arrow {
+    fill: var(--white);
+    margin-left: 10px;
+    transition: all .2s ease-in-out;
+    height: 30px;
+    width: 30px;
+    stroke-width: 3px;
+}
+.footer_end {
+    margin-top: 30px;
+    padding-bottom: 30px;
+    height: 30px;
+    width: 100%;
+    color: var(--grey);
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    font-weight: 400;
+    user-select: none;
+    font-family: "Noto Sans TC", sans-serif;
+}
+
+/* 手機版響應式樣式 */
+@media (max-width: 768px) {
+  .footer_container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .footer_banner {
+    height: auto;
+    padding: 15px 0;
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+  }
+
+  .footer_banner_left {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .footer_banner_left_logo_container {
+    margin-left: 0;
+  }
+
+  .footer_banner_left_logo {
+    height: 30px;
+  }
+
+  .footer_banner_right {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .btt_btn_container {
+    margin-right: 0;
+  }
+
+  .btt_btn {
+    font-size: 18px;
+  }
+
+  .btt_btn_arrow {
+    height: 24px;
+    width: 24px;
+  }
+
+  .footer_end {
+    margin-top: 20px;
+    padding-bottom: 20px;
+    font-size: 14px;
+    text-align: center;
+  }
+}
+
+/* 更小螢幕的額外調整 */
+@media (max-width: 480px) {
+  .footer_container {
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .footer_banner {
+    padding: 12px 0;
+    gap: 12px;
+  }
+
+  .footer_banner_left_logo {
+    height: 25px;
+  }
+
+  .btt_btn {
+    font-size: 16px;
+  }
+
+  .btt_btn_arrow {
+    height: 20px;
+    width: 20px;
+  }
+
+  .footer_end {
+    margin-top: 15px;
+    padding-bottom: 15px;
+    font-size: 12px;
+  }
+}
+
+/* 橫向顯示時的調整 */
+@media (max-height: 480px) and (orientation: landscape) {
+  .footer_banner {
+    flex-direction: row;
+    padding: 10px 0;
+    gap: 20px;
+  }
+
+  .footer_banner_left,
+  .footer_banner_right {
+    width: auto;
+  }
+
+  .footer_banner_left_logo {
+    height: 22px;
+  }
+
+  .btt_btn {
+    font-size: 14px;
+  }
+
+  .btt_btn_arrow {
+    height: 18px;
+    width: 18px;
+  }
+}

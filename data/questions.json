@@ -1,0 +1,72 @@
+[
+    {
+      "id": 1,
+      "question": "今天是難得沒事的一天，會怎麼起床呢?",
+      "answers": [
+        { "type": "air", "label": "數到300我就起床!" },
+        { "type": "house", "label": "算了難得沒事再睡一下..." },
+        { "type": "storage", "label": "醒了就要快點離開床!" },
+        { "type": "cook", "label": "早餐在哪，我要吃早餐!" }
+      ]
+    },
+    {
+      "id": 2,
+      "question": "起床的第一件事情是…?",
+      "answers": [
+        { "type": "air", "label": "幫床上的娃娃蓋被子，依依不捨" },
+        { "type": "house", "label": "繼續躺著滑手機" },
+        { "type": "storage", "label": "整理被子枕頭，必須整齊" },
+        { "type": "cook", "label": "開始思考今天的食譜" }
+      ]
+    },
+    {
+      "id": 3,
+      "question": "難得的假日還是出去走走吧! 你會去…?",
+      "answers": [
+        { "type": "air", "label": "親近大自然" },
+        { "type": "house", "label": "市集" },
+        { "type": "storage", "label": "百貨公司" },
+        { "type": "cook", "label": "咖啡廳" }
+      ]
+    },
+    {
+      "id": 4,
+      "question": "要穿什麼出門呢?",
+      "answers": [
+        { "type": "air", "label": "簡單舒服的T恤" },
+        { "type": "house", "label": "睡衣必須焊在我身上" },
+        { "type": "storage", "label": "稍有設計感的好看衣服" },
+        { "type": "cook", "label": "我要穿的火辣辣" }
+      ]
+    },
+    {
+      "id": 5,
+      "question": "飛來一張傳單，會是什麼內容呢?",
+      "answers": [
+        { "type": "air", "label": "'邀請您加入心靈課程'" },
+        { "type": "house", "label": "房產廣告" },
+        { "type": "storage", "label": "櫥櫃裝潢服務" },
+        { "type": "cook", "label": "新開幕的餐廳" }
+      ]
+    },
+    {
+      "id": 6,
+      "question": "在外面一天回家了，有什麼感覺呢?",
+      "answers": [
+        { "type": "air", "label": "偶爾放鬆一天還不錯" },
+        { "type": "house", "label": "我好累我需要床" },
+        { "type": "storage", "label": "玩了一天有點罪惡感" },
+        { "type": "cook", "label": "吃到好吃的東西感到滿足" }
+      ]
+    },
+    {
+      "id": 7,
+      "question": "你覺得今晚會做什麼樣的夢呢?",
+      "answers": [
+        { "type": "air", "label": "_)*&>:'*&^$@^(無法描述)" },
+        { "type": "house", "label": "在掃廁所的時候被反鎖" },
+        { "type": "storage", "label": "工作的時候桌上的東西都飛起來" },
+        { "type": "cook", "label": "在一個好大的布丁上猛吃" }
+      ]
+    }
+]

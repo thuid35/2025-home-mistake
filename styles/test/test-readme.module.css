@@ -1,0 +1,130 @@
+.container {
+    padding: 2rem;
+    padding-top: 100px;
+    position: relative;
+    max-width: 800px;
+    margin: 0 auto;
+    line-height: 1.8;
+    color: #414141;
+    background-color: #ffffff;
+    border-left: 1.5px solid rgb(188, 59, 96);
+    border-right: 1.5px solid rgb(188, 59, 96);
+  }
+  /* Nav Start */
+.nav_container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  z-index: 100;
+  background-color: #ffffff;
+}
+
+.nav_up {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.nav_up_logo_container {
+  width: 180px;
+}
+
+.nav_up_logo_clicker {
+  width: 100%;
+  height: 100%;
+  display: block;
+  line-height: 0;
+}
+
+.nav_up_logo {
+  width: 100%;
+  height: 100%;
+  filter: invert(1);
+}
+
+.nav_down {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.nav_down_title_container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.nav_down_title {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  user-select: none;
+}
+
+  .gridBackground {
+    position: fixed;
+    inset: 0;
+    z-index: -100;
+    background-image: 
+      linear-gradient(to right, #e0e0e0 1px, transparent 1px),
+      linear-gradient(to bottom, #e0e0e0 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+}
+  
+  .title {
+    font-size: 2rem;
+    margin-bottom: 1.5rem;
+    color: rgb(188, 59, 96);
+  }
+  
+  .section {
+    margin-bottom: 2rem;
+  }
+  
+  .section h2 {
+    font-size: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: #252525;
+  }
+  
+  .section p {
+    font-size: 1rem;
+    color: #666666;
+  }
+  
+  .updated {
+    margin-top: 3rem;
+    font-size: 0.95rem;
+    color: #888888;
+    line-height: 2.5;
+  }
+
+  .updated a {
+    text-decoration: none;
+    width: fit-content;
+    height: fit-content;
+    display: inline-block;
+    line-height: 1;
+  }
+
+  .specialthank_name {
+    color: rgb(59, 139, 188);
+    background-color: rgb(218, 241, 255);
+    line-height: 1.5;
+    display: inline-block;
+    padding: 0.1rem 0.4rem;
+    border-radius: 0.4rem;
+    margin-left: 0.1rem;
+    margin-right: 0.1rem;
+  }

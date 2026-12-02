@@ -1,0 +1,622 @@
+.hero_container {
+    height: 100vh;
+    background-color: rgb(166, 165, 165);
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: -1;
+}
+.hero_container::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background-color: var(--brand-dark-green);
+}
+.hero_title_wrap {
+    height: fit-content;
+    width: fit-content;
+    margin-left: 6vw;
+    margin-top: 5rem;
+    z-index: 10;
+    user-select: none;
+    position: fixed;
+}
+.hero_small_title {
+    color: var(--white);
+    font-size: 24px;
+    font-weight: 600;
+    font-style: normal;
+    font-optical-sizing: auto;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    animation: fadeIn 1.8s ease-in-out forwards;
+    opacity: 0;
+}
+.hero_background_container {
+    position: fixed;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+}
+.herobg {
+    object-fit: cover;
+}
+.hero_logo {
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    animation: revealLogo 3.5s cubic-bezier(0.33, 1, 0.68, 1) forwards;
+    mask-image: linear-gradient(135deg, black 0%, transparent 100%);
+    -webkit-mask-image: linear-gradient(135deg, black 0%, transparent 100%);
+    will-change: mask-image, -webkit-mask-image, opacity;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+.hero_subtitle {
+    color: var(--white);
+    font-size: 25px;
+    font-weight: 400;
+    font-optical-sizing: auto;
+    font-style: normal;
+    margin-top: 40px;
+    margin-left: 10px;
+    letter-spacing: 3px;
+}
+.hero_obj_container {
+    position: fixed;
+    right: 10rem;
+    top: 130px;
+    z-index: 100;
+    height: 600px;
+    width: 400px;
+    animation: floatUpDown 4s ease-in-out infinite, fadeIn 3s ease-in-out forwards;
+    filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.2));
+    opacity: 0;
+}
+.hero_obj_container_dry {
+    position: fixed;
+    right: 10rem;
+    top: 420px;
+    z-index: 101;
+    height: 150px;
+    width: 150px;
+    animation: floatUpDown 4.5s ease-in-out infinite, fadeIn 2s ease-in-out forwards;
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.15));
+    opacity: 0;
+}
+.hero_obj_container_dry .hero_obj_accessory {
+    transform: rotate(60deg);
+}
+.hero_obj_container_fan {
+    position: fixed;
+    right: 25rem;
+    top: 200px;
+    z-index: 99;
+    height: 150px;
+    width: 150px;
+    animation: floatUpDown 3.7s ease-in-out infinite, fadeIn 4s ease-in-out forwards;
+    filter: drop-shadow(0 8px 12px rgba(0, 0, 0, 0.15));
+    opacity: 0;
+}
+.hero_obj_container_fan .hero_obj_accessory {
+    transform: rotate(-30deg);
+}
+.hero_obj {
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+    transform: rotate(-10deg);
+    user-select: none;
+    -webkit-user-select: none;
+}
+.hero_obj_accessory {
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+    transform: rotate(0deg);
+    user-select: none;
+    -webkit-user-select: none;
+}
+@keyframes floatUpDown {
+    0%   { transform: translateY(0px); }
+    50%  { transform: translateY(-25px); }
+    100% { transform: translateY(0px); }
+}
+@keyframes floatUpDownDry {
+    0%   { transform: translateY(0px) rotate(120deg); }
+    50%  { transform: translateY(-25px) rotate(120deg); }
+    100% { transform: translateY(0px) rotate(120deg); }
+}
+.content_container {
+    height: 1100px;
+    background-color: var(--index-background-grey);
+    position: relative;
+    z-index: 2;
+    margin-top: 0;
+    transition: none;
+}
+.marquee_container {
+    height: 60px;
+    width: 100%;
+    background-color: var(--white);
+    overflow: hidden;
+    position: relative;
+    border-bottom: 2px solid var(--brand-dark-green);
+    will-change: transform;
+    z-index: 2;
+}
+.marquee_content {
+    position: absolute;
+    white-space: nowrap;
+    will-change: transform;
+    animation: marquee 30s linear infinite;
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+    user-select: none;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-font-smoothing: antialiased;
+    -webkit-backface-visibility: hidden;
+    -webkit-perspective: 1000;
+    perspective: 1000;
+}
+.marquee_group {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+.marquee_content .marquee_item {
+    margin: 0 20px;
+    font-family: "Noto Sans TC", sans-serif;
+    font-size: 18px;
+    color: var(--brand-dark-green);
+    user-select: none;
+    flex-shrink: 0;
+    transform: translate3d(0, 0, 0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+@keyframes marquee {
+    0% { 
+        transform: translate3d(0, 0, 0);
+    }
+    100% { 
+        transform: translate3d(-20%, 0, 0);
+    }
+}
+@keyframes revealLogo {
+    from {
+        mask-image: linear-gradient(135deg, black 0%, transparent 100%);
+        -webkit-mask-image: linear-gradient(135deg, black 0%, transparent 100%);
+        opacity: 0;
+    }
+    to {
+        mask-image: linear-gradient(135deg, black 100%, black 100%);
+        -webkit-mask-image: linear-gradient(135deg, black 100%, black 100%);
+        opacity: 1;
+    }
+}
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* 展覽資訊樣式 */
+.exhibition_info {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 80px 40px;
+  color: var(--white);
+}
+
+.exhibition_title {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 40px;
+  margin-left: 2rem;
+  border-left: 2px solid var(--white);
+  padding-left: 20px;
+}
+
+.exhibition_details {
+  display: flex;
+  justify-content: space-between;
+  gap: 60px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.exhibition_time,
+.exhibition_location {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.exhibition_time h3,
+.exhibition_location h3 {
+  font-size: 24px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: var(--white);
+  font-family: "Noto Sans TC", sans-serif;
+}
+
+.exhibition_time p,
+.exhibition_location p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--white);
+  margin-bottom: 10px;
+  font-family: "Noto Sans TC", sans-serif;
+}
+
+/* 展覽課題樣式 */
+.exhibition_indexs_container {
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding-left: 5vw;
+  padding-right: 5vw;
+  position: relative;
+  margin-top: 40px;
+}
+
+/* 新增一個包裝容器來固定底線位置 */
+.exhibition_index_wrapper {
+  position: relative;
+  width: 100%;
+  border-top: 1px solid var(--white);
+  border-bottom: 1px solid var(--white);
+}
+
+.exhibition_index {
+  width: 100%;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  height: 100px;
+  color: var(--white);
+  font-size: 60px;
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  padding-left: 0;
+}
+
+/* 新增文字容器樣式 */
+.exhibition_index_text {
+  margin-left: 20px; /* 與箭頭的間距 */
+  transition: all 0.3s ease;
+}
+
+/* 移除原本的底線偽元素 */
+.exhibition_index::after {
+  display: none;
+}
+
+.exhibition_index::before {
+  content: '';
+  position: absolute;
+  left: -50px;
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: all 0.3s ease;
+  width: 40px;
+  height: 40px;
+  background-image: url('/icons/svg/arrow_right_pure.svg');
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* 移除頂部底線元素，因為現在使用包裝容器的border */
+.exhibition_index_top_line {
+  display: none;
+}
+
+.exhibition_index:hover {
+  padding-left: 60px;
+}
+
+.exhibition_index:hover::before {
+  left: 20px;
+  opacity: 1;
+}
+
+/* 調整手機版樣式 */
+@media (max-width: 768px) {
+  .exhibition_index {
+    font-size: 36px;
+    height: 80px;
+  }
+  .exhibition_index::before {
+    width: 30px;
+    height: 30px;
+  }
+  .exhibition_index_text {
+    margin-left: 15px; /* 手機版稍微縮小間距 */
+  }
+}
+
+@media (max-width: 480px) {
+  .exhibition_index {
+    font-size: 24px;
+    height: 60px;
+  }
+  .exhibition_index::before {
+    width: 24px;
+    height: 24px;
+  }
+  .exhibition_index_text {
+    margin-left: 12px; /* 更小螢幕再縮小間距 */
+  }
+}
+
+/* 響應式調整 */
+@media (max-width: 768px) {
+  .exhibition_info {
+    padding: 60px 20px;
+  }
+
+  .exhibition_title {
+    font-size: 28px;
+    margin-bottom: 30px;
+  }
+
+  .exhibition_details {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .exhibition_time,
+  .exhibition_location {
+    padding: 20px;
+  }
+
+  .exhibition_time h3,
+  .exhibition_location h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+  }
+
+  .exhibition_time p,
+  .exhibition_location p {
+    font-size: 16px;
+  }
+}
+
+/* Three.js Scene Container */
+.three_scene_container {
+  width: 100%;
+  height: 600px;
+  position: sticky;
+  top: 50vh;
+  left: 0;
+  z-index: 100;
+}
+
+.three_scene_container > div {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+@media (max-width: 768px) {
+  .three_scene_container {
+    height: 400px;
+    width: 90%;
+    top: 40vh;
+  }
+}
+
+.hero_scrolldown {
+    bottom: 0;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    z-index: 100;
+    gap: 15px;
+    user-select: none;
+    margin-bottom: 2rem;
+    animation: fadeIn 3s ease-in-out 0s 1 normal;
+}
+.hero_scrolldown_svg_container {
+    width: 20px;
+    height: 20px;
+    fill: var(--white);
+    transform: translateY(-5px);
+    position: relative;
+    display: inline-block;
+    animation: floatUpDown4scrolldown 2s ease-in-out 0s infinite normal none running,
+}
+.hero_scrolldown_svg_container svg {
+    object-fit: contain;
+    width: 100%;
+    height: 100%;
+}
+.hero_scrolldown_text {
+    color: var(--white);
+    font-size: 16px;
+    font-family: "Noto Sans TC", sans-serif;
+}
+@keyframes floatUpDown4scrolldown {
+    0%   { transform: translateY(0px); }
+    50%  { transform: translateY(10px); }
+    100% { transform: translateY(0px); }
+}
+
+/* 手機版響應式樣式 */
+@media (max-width: 1200px) {
+  /* Hero 區塊調整 */
+  .hero_title_wrap {
+    margin-left: 5vw;
+    margin-top: 3rem;
+    width: 90%;
+  }
+
+  .hero_small_title {
+    font-size: 18px;
+    margin-bottom: 15px;
+  }
+
+  .hero_logo {
+    width: 80%;
+    height: auto;
+  }
+
+  .hero_subtitle {
+    font-size: 18px;
+    margin-top: 20px;
+    margin-left: 5px;
+    letter-spacing: 2px;
+    width: 90%;
+  }
+
+  /* Hero 物件隱藏 */
+  .hero_obj_container,
+  .hero_obj_container_dry,
+  .hero_obj_container_fan {
+    display: none;
+  }
+
+  /* 跑馬燈調整 */
+  .marquee_container {
+    height: 40px;
+  }
+
+  .marquee_content .marquee_item {
+    font-size: 14px;
+    margin: 0 10px;
+  }
+
+  /* 展覽資訊調整 */
+  .exhibition_info {
+    padding: 40px 20px;
+  }
+
+  .exhibition_title {
+    font-size: 24px;
+    margin-bottom: 30px;
+    margin-left: 1rem;
+    padding-left: 15px;
+  }
+
+  .exhibition_details {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .exhibition_time,
+  .exhibition_location {
+    padding: 20px;
+  }
+
+  .exhibition_time h3,
+  .exhibition_location h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+  }
+
+  .exhibition_time p,
+  .exhibition_location p {
+    font-size: 16px;
+    line-height: 1.4;
+  }
+
+  /* 向下滑動提示調整 */
+  .hero_scrolldown {
+    margin-bottom: 1rem;
+  }
+
+  .hero_scrolldown_text {
+    font-size: 14px;
+  }
+
+  .hero_scrolldown_svg_container {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* 更小螢幕的額外調整 */
+@media (max-width: 480px) {
+  .hero_title_wrap {
+    margin-left: 4vw;
+    margin-top: 2rem;
+  }
+
+  .hero_small_title {
+    font-size: 16px;
+  }
+
+  .hero_subtitle {
+    font-size: 16px;
+    letter-spacing: 1px;
+  }
+
+  .hero_obj_container {
+    height: 250px;
+    width: 160px;
+  }
+
+  .hero_obj_container_dry,
+  .hero_obj_container_fan {
+    height: 80px;
+    width: 80px;
+  }
+
+  .exhibition_title {
+    font-size: 20px;
+  }
+
+  .exhibition_time h3,
+  .exhibition_location h3 {
+    font-size: 18px;
+  }
+
+  .exhibition_time p,
+  .exhibition_location p {
+    font-size: 14px;
+  }
+}
+
+/* 大螢幕隱藏物件並調整標題位置 */
+@media (min-width: 1900px) {
+  .hero_obj_container,
+  .hero_obj_container_dry,
+  .hero_obj_container_fan {
+    display: none;
+  }
+
+  .hero_title_wrap {
+    margin-left: 50%;
+    transform: translate(-50%, -50%);
+    margin-top: 0;
+    top: 50%;
+  }
+}
